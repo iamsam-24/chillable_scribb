@@ -36,7 +36,7 @@ public class RoomService {
                 new RuntimeException("User not found"));
 
         Room room = new Room();
-        room.setName(roomRequest.getUsername());
+        room.setName(roomRequest.getName());
         room.setUser(user);
 
         roomRepository.save(room);
@@ -44,9 +44,14 @@ public class RoomService {
     }
 
     @Transactional
-    public Room getRoom(UUID id){
-        return roomRepository.findById(id).orElseThrow(()-> new RuntimeException("not found"));
+    public RoomResponse getRoom(UUID id){
 
+        Room room = roomRepository.findById(id).
+                orElseThrow(
+                        ()-> new RuntimeException("Room not found ")
+                );
+
+        return RoomResponse.from(room);
 
     }
 }

@@ -33,7 +33,7 @@ public class RoomController {
 
     @GetMapping("/{id}")
 
-    public ResponseEntity<Room> get(@PathVariable UUID id){
+    public ResponseEntity<RoomResponse> get(@PathVariable UUID id){
         return ResponseEntity.status(HttpStatus.OK).body(roomService.getRoom(id));
     }
 

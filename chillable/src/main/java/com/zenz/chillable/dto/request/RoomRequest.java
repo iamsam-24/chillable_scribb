@@ -18,6 +18,7 @@ public class RoomRequest {
 
     private UUID userId;
     private String username;
+    private String  name;
 
 
 }

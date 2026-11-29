@@ -8,6 +8,8 @@ import lombok.Setter;
 
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -25,5 +27,14 @@ public class User {
 
     private LocalDateTime created_at;
 
+
+
+    @ManyToMany
+    @JoinTable(
+            name="room_membership",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "room_id")
+    )
+    private Set<Room> rooms= new HashSet<>();
 
 }
