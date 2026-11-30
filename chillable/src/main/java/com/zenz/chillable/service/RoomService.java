@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -29,18 +30,22 @@ public class RoomService {
 
         //get the user
 
-        User user =new User();
-
-        userRepository.findById(roomRequest.getUserId())
+        User user = userRepository.findById(roomRequest.getUserId())
                 .orElseThrow(()->
                 new RuntimeException("User not found"));
 
         Room room = new Room();
+        room.setCreated_at(LocalDateTime.now());
         room.setName(roomRequest.getName());
         room.setUser(user);
 
-        roomRepository.save(room);
-        return RoomResponse.from(room);
+        //this for the relationship of room membeership
+        //ading user to the room
+        Room savedRoom=roomRepository.save(room);
+        user.getRooms().add(savedRoom);
+        userRepository.save(user);
+
+        return RoomResponse.from(savedRoom);
     }
 
     @Transactional
@@ -52,6 +57,46 @@ public class RoomService {
                 );
 
         return RoomResponse.from(room);
+
+    }
+
+    @Transactional
+    public void joinRoom(UUID roomId,UUID userId){
+
+        //find the room it exists or not
+        Room room =
+        roomRepository.findById(roomId)
+                .orElseThrow(()->
+                        new RuntimeException("Room does not exists")
+        );
+
+        User user=
+                userRepository.findById(userId)
+                        .orElseThrow(()->
+                                new RuntimeException("User does not exists")
+
+                );
+
+        user.getRooms().add(room);
+        userRepository.save(user);
+
+
+
+    }
+
+    @Transactional
+    public void leaveRoom(UUID roomId,UUID userId){
+        Room room = roomRepository.findById(roomId).orElseThrow(
+                ()->
+                        new RuntimeException("Room does not exists")
+        );
+
+        User user= userRepository.findById(userId).orElseThrow(
+                ()-> new RuntimeException("user does not exists")
+        );
+
+        user.getRooms().remove(room);
+        userRepository.delete(user);
 
     }
 }
