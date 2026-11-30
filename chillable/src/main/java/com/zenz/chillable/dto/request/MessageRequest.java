@@ -15,7 +15,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class MessageRequest {
 
-    private Room rooom;
+    private UUID roomId;
 
     private UUID userId;
 

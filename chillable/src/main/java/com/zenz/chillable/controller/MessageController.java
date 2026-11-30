@@ -21,11 +21,18 @@ public class MessageController {
         this.messageService = messageService;
     }
 
-    @PostMapping
-    public ResponseEntity<MessageResponse> create(@RequestBody MessageRequest request){
-        return ResponseEntity.status(HttpStatus.CREATED).body(messageService.create(request));
-    }
+    @PostMapping("/{roomId}/send/{userId}")
 
+
+    public ResponseEntity<MessageResponse> sendMessage(@RequestBody MessageRequest request,@PathVariable("userId") UUID userId
+            , @PathVariable("roomId") UUID roomId
+             ){
+
+
+        MessageResponse response= messageService.sendMessage(request, userId, roomId);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Message> get(@PathVariable UUID id){
