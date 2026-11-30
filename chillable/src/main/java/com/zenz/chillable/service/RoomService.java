@@ -96,7 +96,7 @@ public class RoomService {
         );
 
         user.getRooms().remove(room);
-        userRepository.delete(user);
+        userRepository.save(user);
 
     }
 }
