@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -35,8 +36,14 @@ public class MessageController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Message> get(@PathVariable UUID id){
-        return ResponseEntity.status(HttpStatus.OK).body(messageService.get(id));
+    public ResponseEntity<MessageResponse> get(@PathVariable UUID id){
+        return ResponseEntity.status(HttpStatus.OK).body(messageService.getMesssage(id));
+    }
+
+    @GetMapping("/{roomId}/getAll")
+
+    public ResponseEntity<List<MessageResponse>> getAll(@PathVariable UUID roomId){
+        return ResponseEntity.status(HttpStatus.OK).body(messageService.messageHistory(roomId));
     }
 
 

@@ -13,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
@@ -65,7 +67,44 @@ public class MessageService {
     }
 
     @Transactional
-    public Message get(UUID id){
-        return messageRepository.findById(id).orElseThrow(()-> new RuntimeException("Message not found"));
+    public MessageResponse getMesssage(UUID id){
+
+        Message message=messageRepository.findById(id)
+                .orElseThrow(()->
+                        new RuntimeException("Message not found")
+                        );
+
+        return MessageResponse.from(message);
+
+    }
+
+
+    //we do not need user id to check for the message we just need the older messages from
+    //the particular room in which we are present so we check message repo find by id only for the room id
+    @Transactional
+    public List<MessageResponse> messageHistory( UUID roomId){
+
+
+        Room room = roomRepository.findById(roomId).
+                orElseThrow(()->
+                        new RuntimeException("Room does not exists"));
+
+        //check if the user exists in the same room
+
+//        if(!user.getRooms().contains(room)){
+//            throw new RuntimeException("user is not in this room ");
+//        }
+        //doing this for the first time getting the message history
+
+
+        List<Message> messages= messageRepository.findAllByRoomId(roomId);
+                return messages.stream().map(MessageResponse::from).toList();
+
+
+
+
+
+
+
     }
 }
