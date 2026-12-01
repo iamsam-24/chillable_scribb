@@ -1,4 +1,6 @@
 package com.zenz.chillable.handler;
 
-public class SocketHandle {
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+
+public class SocketHandler extends TextWebSocketHandler {
 }
