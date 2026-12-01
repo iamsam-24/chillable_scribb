@@ -12,10 +12,16 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @Configuration
 public class ChatConfig implements WebSocketConfigurer {
 
+    private final SocketHandler socketHandler;
+
+    public ChatConfig(SocketHandler socketHandler) {
+        this.socketHandler = socketHandler;
+    }
+
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.
-                addHandler( new SocketHandler(),
+                addHandler( socketHandler,
                         "/chat").setAllowedOrigins("*");
     }
 }

@@ -1,5 +1,9 @@
 package com.zenz.chillable.handler;
 
+import com.zenz.chillable.dto.request.MessageRequest;
+import com.zenz.chillable.service.MessageService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.WebSocketMessage;
 import org.springframework.web.socket.WebSocketSession;
@@ -12,25 +16,39 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+
+@Component
 public class SocketHandler extends TextWebSocketHandler {
 
     private final Map<UUID, Set<WebSocketSession>> rooms= new ConcurrentHashMap<>();
     private static final String ROOM_ID="roomId";
+    private static final String USER_ID="userId";
+
+    public SocketHandler(MessageService messageService) {
+        this.messageService = messageService;
+    }
+
+    private MessageService messageService;
+
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
         super.afterConnectionEstablished(session);
 
         //getting the uuid
+        var queryParams= UriComponentsBuilder.fromUri(session.getUri())
+                .build().getQueryParams();
 
-        String id = UriComponentsBuilder.fromUri(session.getUri())
-                .build().getQueryParams().getFirst(ROOM_ID);
+       String roomIdVal=queryParams.getFirst(ROOM_ID);
+       String userIdVal = queryParams.getFirst(USER_ID);
 
         //just a check before that it exists or not
         try {
-            UUID roomId=UUID.fromString(id);
+            UUID roomId=UUID.fromString(roomIdVal);
+            UUID userId= UUID.fromString(userIdVal);
 
             session.getAttributes().put(ROOM_ID,roomId);
+            session.getAttributes().put(USER_ID,userId);
 
             rooms.computeIfAbsent(roomId,key->ConcurrentHashMap.newKeySet()).add(session);
 
@@ -64,10 +82,15 @@ public class SocketHandler extends TextWebSocketHandler {
         }
 
         Set<WebSocketSession> sessions= rooms.get(roomId);
+
+        if(sessions==null)
+        {
+            return;
+        }
         if(session!=null){
             sessions.remove(session);
         }
-        if(sessions.isEmpty()){
+        if(sessions==null ||sessions.isEmpty()){
             rooms.remove(roomId,sessions);
         }
 
@@ -82,6 +105,7 @@ public class SocketHandler extends TextWebSocketHandler {
         //get thee roomid
 
         UUID roomId= (UUID) session.getAttributes().get(ROOM_ID);
+        UUID userId=(UUID) session.getAttributes().get(USER_ID);
 
         if(roomId==null){
             return ;
@@ -89,18 +113,30 @@ public class SocketHandler extends TextWebSocketHandler {
         //get a session check
 
         Set<WebSocketSession> sessions=rooms.get(roomId);
-        if(session==null){
+        if(sessions==null){
             return ;
         }
 
         //now iterate between the set
 
+        MessageRequest request= new MessageRequest(
+                roomId,
+                userId,
+                (String) message.getPayload(),
+                "TEXT"
+        );
+
+        messageService.sendMessage(request,userId,roomId);
+
         for(WebSocketSession session1: sessions){
-            if(!session1.equals(session)  && session1.isOpen()){
+            if(session1.isOpen()){
                 session1.sendMessage(message);
 
             }
-            session1.sendMessage(message);
+
+
+
+
         }
 
 
@@ -110,3 +146,5 @@ public class SocketHandler extends TextWebSocketHandler {
 //session 1.is open checks if the connection is open for the communication or not
 //meanwhile the first check it just to check if the iteration one and the actual set one matches each other or not
 
+//in the earlier commit we were checking two condition so that give us
+//doublle message in order to avoid that this is fixed in next commit
