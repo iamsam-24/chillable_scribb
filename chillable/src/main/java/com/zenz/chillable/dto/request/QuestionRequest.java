@@ -15,5 +15,9 @@ public class QuestionRequest {
 
     private UUID roomId;
 
+    private String correct_ans;
+
+
+
 
 }

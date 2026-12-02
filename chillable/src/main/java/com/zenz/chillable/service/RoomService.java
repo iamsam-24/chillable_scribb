@@ -77,7 +77,10 @@ public class RoomService {
 
                 );
 
+
+        //here we are adding the user to the room creating the membership between the user and the room
         user.getRooms().add(room);
+        // and then saving the user
         userRepository.save(user);
 
 

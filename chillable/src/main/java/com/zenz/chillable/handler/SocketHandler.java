@@ -20,6 +20,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class SocketHandler extends TextWebSocketHandler {
 
+    //we need both user id and room id in order than which room and what user is sending the message
+    //to store the message in database just call the message service save method and done
+
+    //all we do store all the message in hashset so we have a uuid as key and messages as value
     private final Map<UUID, Set<WebSocketSession>> rooms= new ConcurrentHashMap<>();
     private static final String ROOM_ID="roomId";
     private static final String USER_ID="userId";
@@ -36,6 +40,10 @@ public class SocketHandler extends TextWebSocketHandler {
         super.afterConnectionEstablished(session);
 
         //getting the uuid
+
+
+        ///older commit was where i just doing it for one and now we are getting user id and room id both we will use
+        ///EXACTLY this method
         var queryParams= UriComponentsBuilder.fromUri(session.getUri())
                 .build().getQueryParams();
 
@@ -43,6 +51,7 @@ public class SocketHandler extends TextWebSocketHandler {
        String userIdVal = queryParams.getFirst(USER_ID);
 
         //just a check before that it exists or not
+        ///this try catch is good to check
         try {
             UUID roomId=UUID.fromString(roomIdVal);
             UUID userId= UUID.fromString(userIdVal);
@@ -77,10 +86,14 @@ public class SocketHandler extends TextWebSocketHandler {
 
         UUID roomId=(UUID) session.getAttributes().get(ROOM_ID);
 
+        //eeasiet part just get the uuid from the seesion roomid and get attribute .get
+
         if(roomId== null){
             return ;
         }
 
+
+        //You are actually looking at two different things on that line: creating a new storage bucket (new HashSet<>()) versus fetching an existing bucket from a map (rooms.get(roomId)).
         Set<WebSocketSession> sessions= rooms.get(roomId);
 
         if(sessions==null)
@@ -119,6 +132,7 @@ public class SocketHandler extends TextWebSocketHandler {
 
         //now iterate between the set
 
+        //saving the message to database
         MessageRequest request= new MessageRequest(
                 roomId,
                 userId,

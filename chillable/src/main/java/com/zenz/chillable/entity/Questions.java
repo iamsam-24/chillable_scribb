@@ -18,7 +18,6 @@ public class Questions {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-
     private UUID id;
 
     private String correct_ans;
