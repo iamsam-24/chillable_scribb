@@ -11,7 +11,7 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 
-public class QuestionRequest {
+public class RoundRequest {
 
     private UUID roomId;
 

@@ -1,7 +1,6 @@
 package com.zenz.chillable.dto.request;
 
 
-import com.zenz.chillable.entity.Questions;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

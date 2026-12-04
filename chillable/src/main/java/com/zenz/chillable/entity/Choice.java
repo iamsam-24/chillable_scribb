@@ -24,8 +24,8 @@ public class Choice {
     private String choices;
 
     @ManyToOne
-    @JoinColumn(name = "question_id")
-    private Questions questions;
+    @JoinColumn(name = "round_id")
+    private Rounds rounds;
 
 
 

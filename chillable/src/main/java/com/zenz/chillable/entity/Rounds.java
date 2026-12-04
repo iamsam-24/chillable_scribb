@@ -14,7 +14,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 
-public class Questions {
+public class Rounds {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

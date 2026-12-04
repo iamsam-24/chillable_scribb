@@ -1,7 +1,7 @@
 package com.zenz.chillable.dto.response;
 
 
-import com.zenz.chillable.entity.Questions;
+import com.zenz.chillable.entity.Rounds;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,16 +12,16 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 
-public class QuestionResponse {
+public class RoundResponse {
 
 
 
     private LocalDateTime created_at;
 
-    public static QuestionResponse from(Questions questions){
-       return new QuestionResponse(
+    public static RoundResponse from(Rounds rounds){
+       return new RoundResponse(
+    rounds.getCreated_at()
 
-               questions.getCreated_at()
        );
 
     }
