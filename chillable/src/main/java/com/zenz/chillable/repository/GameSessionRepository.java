@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface GameSessionRepository extends JpaRepository<GameSession, UUID> {
 
     boolean existsByRoom_IdAndIsActiveTrue(UUID roomId);
+    Optional<GameSession> findByCurrentRound_Id(UUID currentRoundId);
 }
