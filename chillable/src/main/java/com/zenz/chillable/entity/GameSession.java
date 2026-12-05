@@ -1,10 +1,11 @@
 package com.zenz.chillable.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
+
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "game_session")
 public class GameSession {
     @Id
@@ -23,24 +25,26 @@ public class GameSession {
     @JoinColumn(name = "room_id")
     private Room room;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "current_drawer_id")
-    private User current_drawer;
+    private User currentDrawer;
 
     //here we are talking about current round not all the round in the game session being played
     @ManyToOne
     @JoinColumn(name = "current_round_id")
-    private Rounds current_round;
+    private Rounds currentRound;
 
     @Enumerated(EnumType.STRING)
     private GamePhase phase;
 
-    private LocalDateTime phase_start_at;
+    private LocalDateTime phaseStartAt;
 
-    private LocalDateTime phase_end_at;
+    private LocalDateTime phaseEndAt;
 
-    private boolean is_active;
-    private LocalDateTime created_at;
+    @Column(name = "is_active")
+    private boolean isActive;
+    private LocalDateTime createdAt;
+
 
 
 }
