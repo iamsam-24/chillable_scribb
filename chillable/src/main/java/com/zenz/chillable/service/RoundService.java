@@ -50,7 +50,7 @@ public class RoundService {
 //    }
 
 
-
+    int score=0;
     @Transactional
     public RoundResponse verifyChoice(RoundRequest request, UUID choiceId, UUID id, UUID messageId,UUID sessionId,UUID userId){
         Choice choice= choiceRespository.findById(choiceId)
@@ -90,9 +90,9 @@ public class RoundService {
            throw new RuntimeException("You cannot guess in this round u r a drawer");
         }
         //verify message belong to correct round and room
-        if(message.getContent().trim().equalsIgnoreCase(rounds.getCorrect_ans()) &&rounds.getRoom().getId().equals(message.getRoom().getId()))){
-            score++;
-        }
+//        if(message.getContent().trim().equalsIgnoreCase(rounds.getCorrect_ans()) &&rounds.getRoom().getId().equals(message.getRoom().getId()))){
+//
+//        }
         return RoundResponse.from(rounds);
     }
 
