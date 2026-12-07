@@ -1,6 +1,6 @@
 package com.zenz.chillable.repository;
 
-import com.zenz.chillable.entity.Rounds;
+
 import com.zenz.chillable.entity.Scores;
 
 import org.springframework.data.jpa.repository.JpaRepository;

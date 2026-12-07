@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+
+import org.hibernate.type.SqlTypes;
 
 
 import java.time.LocalDateTime;
@@ -35,7 +38,12 @@ public class GameSession {
     private Rounds currentRound;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(columnDefinition = "game_phase")
     private GamePhase phase;
+
+    //in database we are using enum as frontier so directly giving enumtype string does not work here
+    //as it will try to insert as string not enum
 
     private LocalDateTime phaseStartAt;
 

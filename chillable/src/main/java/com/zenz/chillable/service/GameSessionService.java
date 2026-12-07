@@ -61,7 +61,7 @@ public class GameSessionService {
         session.setCurrentRound(rounds);
         session.setPhase(GamePhase.CHOOSING);
         session.setPhaseStartAt(time);
-        session.setPhaseEndAt(time.plusSeconds(15));
+        session.setPhaseEndAt(time.plusSeconds(45));
         session.setActive(true);
         session.setCreatedAt(time);
 

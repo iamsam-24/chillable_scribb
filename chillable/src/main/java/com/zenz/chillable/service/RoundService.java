@@ -1,6 +1,6 @@
 package com.zenz.chillable.service;
 
-import com.zenz.chillable.dto.request.RoundRequest;
+
 import com.zenz.chillable.dto.response.RoundResponse;
 import com.zenz.chillable.entity.*;
 import com.zenz.chillable.repository.*;
@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Locale;
+
 import java.util.UUID;
 
 @Service
@@ -72,7 +72,7 @@ public class RoundService {
                                        UUID roundId,
                                        UUID messageId,
                                        UUID sessionId
-            ,UUID userId) {
+            ) {
 //        Choice choice = choiceRespository.findById(choiceId)
 //                .orElseThrow(() -> new RuntimeException("No choice picked"));
 

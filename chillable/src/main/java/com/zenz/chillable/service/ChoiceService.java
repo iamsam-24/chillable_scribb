@@ -1,6 +1,6 @@
 package com.zenz.chillable.service;
 
-import com.zenz.chillable.dto.request.ChoiceRequest;
+import com.zenz.chillable.dto.response.ChoiceResponse;
 import com.zenz.chillable.entity.*;
 import com.zenz.chillable.repository.ChoiceRespository;
 import com.zenz.chillable.repository.GameSessionRepository;
@@ -25,7 +25,7 @@ public class ChoiceService {
 
 
     @Transactional
-    public String pickChoice( UUID choiceId,UUID currentRoundId, ChoiceRequest request,UUID userId){
+    public ChoiceResponse pickChoice(UUID choiceId, UUID currentRoundId, UUID userId){
         Rounds rounds= roundRepository.findById(currentRoundId)
                 .orElseThrow(()->
                         new RuntimeException("No question found"));
@@ -80,7 +80,7 @@ public class ChoiceService {
         roundRepository.save(rounds);
 
 
-        return "got it";
+        return ChoiceResponse.from(choice);
 
 
 
