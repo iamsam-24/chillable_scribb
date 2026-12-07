@@ -30,6 +30,8 @@ public class Rounds {
 
     private LocalDateTime created_at;
 
+    @Column(name = "correct_guess_count")
+    private int correctGuessCount = 0;
 
 }
 

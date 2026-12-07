@@ -20,6 +20,10 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
 )
 
     List<Message> findAllByRoomId (@Param("roomId") UUID roomId);
+    boolean existsByRounds_IdAndUser_IdAndContentIgnoreCaseAndIdNot(UUID roundId,
+                                                           UUID userId,
+                                                           String content,
+                                                           UUID messageId);
 
 
 }

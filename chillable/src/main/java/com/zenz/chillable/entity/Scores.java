@@ -1,9 +1,6 @@
 package com.zenz.chillable.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,9 +17,13 @@ public class Scores {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @ManyToOne
+    @JoinColumn(name = "session_id")
     private GameSession gameSession;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
-    private int score;
+    private int score=0;
 }

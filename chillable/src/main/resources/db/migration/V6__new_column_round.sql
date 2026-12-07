@@ -1,0 +1,2 @@
+ALTER TABLE rounds
+ADD COLUMN correct_guess_count INTEGER NOT NULL DEFAULT 0;

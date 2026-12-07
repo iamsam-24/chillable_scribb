@@ -30,6 +30,10 @@ public class Message {
     @JoinColumn(name = "room_id",nullable = false)
     private Room room;
 
+    @ManyToOne
+    @JoinColumn(name = "round_id", nullable = false)
+    private Rounds rounds;
+
     private String content;
 
     private String message_type;
