@@ -28,5 +28,12 @@ public class RoundController {
         return ResponseEntity.status(HttpStatus.OK).body(roundService.verifyChoice(roundId, messageId, sessionId));
 
 
+
+    }
+    @PostMapping("/{roomId}/rotate/{sessionId}/{roundId}")
+    public ResponseEntity<RoundResponse> rotateRound(@PathVariable UUID roomId,
+                                                     @PathVariable UUID roundId,
+                                                     @PathVariable UUID sessionId){
+        return ResponseEntity.status(HttpStatus.OK).body(roundService.rotateRound(roomId, roundId, sessionId));
     }
 }

@@ -20,6 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class SocketHandler extends TextWebSocketHandler {
 
+
     //we need both user id and room id in order than which room and what user is sending the message
     //to store the message in database just call the message service save method and done
 
@@ -119,6 +120,8 @@ public class SocketHandler extends TextWebSocketHandler {
 
         UUID roomId= (UUID) session.getAttributes().get(ROOM_ID);
         UUID userId=(UUID) session.getAttributes().get(USER_ID);
+
+
 
         if(roomId==null){
             return ;

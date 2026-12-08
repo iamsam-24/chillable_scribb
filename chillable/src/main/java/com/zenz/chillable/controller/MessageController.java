@@ -25,8 +25,8 @@ public class MessageController {
     @PostMapping("/{roomId}/send/{userId}")
 
 
-    public ResponseEntity<MessageResponse> sendMessage(@RequestBody MessageRequest request,@PathVariable("userId") UUID userId
-            , @PathVariable("roomId") UUID roomId
+    public ResponseEntity<MessageResponse> sendMessage(@RequestBody MessageRequest request,@PathVariable UUID userId
+            , @PathVariable UUID roomId,UUID roundId
              ){
 
 

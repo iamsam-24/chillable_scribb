@@ -26,6 +26,7 @@ public class RoundService {
    private final MessageRepository messageRepository;
    private final GameSessionRepository gameSessionRepository;
    private final ScoresRepository scoresRepository;
+   private final GameSessionService gameSessionService;
 
 //    public RoundService(RoundRepository roundRepository,
 //                        UserRepository userRepository,
@@ -172,56 +173,73 @@ public class RoundService {
             return RoundResponse.from(rounds);
 
         }
-        ``
-                @Transactional
-                public RoundResponse rotateRound(UUID roomId,UUID roundId,UUID sessionId){
+        @Transactional
+        public RoundResponse rotateRound(UUID roomId,UUID roundId,UUID sessionId){
 
                 //verify room
-                    Room room = roomRepository.findById(roomId)
+            Room room = roomRepository.findById(roomId)
                             .orElseThrow(()->
                                     new RuntimeException("No room found"));
 
                     //verify round
-                    Rounds round= roundRepository.findById(roundId)
+            Rounds round= roundRepository.findById(roundId)
                             .orElseThrow(()->
                                     new RuntimeException("No rounds found"));
-                    GameSession session=gameSessionRepository.findById(sessionId)
+
+            GameSession session=gameSessionRepository.findById(sessionId)
                             .orElseThrow(()->
                                     new RuntimeException("No session found"));
 
                     //verify if round belong to the same room
 
-                    if(!round.getRoom().getId().equals(roomId)){
+            if(!round.getRoom().getId().equals(roomId)){
                         throw new RuntimeException("This room does not belong to same round");
+            }
 
+            if(!session.getRoom().getId().equals(roomId)){
+                throw new RuntimeException("This round does not belong to current session");
+            }
+            if(session.getPhase()==GamePhase.GUESSING) {
+                throw new RuntimeException("guessing time over");
+            }
 
+            LocalDateTime time =LocalDateTime.now();
+            if(!time.isBefore(session.getPhaseEndAt()) ){
+                throw new RuntimeException("time ended");
+            }
+            if (round.isRoundPlayed()){
+                      throw new RuntimeException("round is alread played");
                     }
 
-                    if (round.isRoundPlayed()){
-                        throw new RuntimeException("This round is already played");
-                    }
-                    round.setRoundPlayed(true);
 
-                    List<Rounds> unplayed=roundRepository.findUnplayedRoundsByRoomId(roomId);
+            round.setRoundPlayed(true);
+            List<Rounds> unplayed=roundRepository.findUnplayedRoundsByRoomId(roomId);
 
 
-                    if(unplayed.isEmpty()){
-                        throw new RuntimeException("No more unplayable rounds found");
-                    }
-                    Rounds nextRound=unplayed.get(0);
-                    session.setCurrentRound(nextRound);
 
-                    LocalDateTime time =LocalDateTime.now();
-                    if(!time.isBefore(session.getPhaseEndAt()) && session.getPhase()==GamePhase.GUESSING){
-                        round.setRoundPlayed(true);
+            if(unplayed.isEmpty()){
+                session.setActive(false);
+                session.setPhase(GamePhase.WAITING);
+                return RoundResponse.from(round);
+
+            }
+            Rounds nextRound=unplayed.get(0);
+            User nextDrawer=gameSessionService.nextDrawer(
+                        sessionId,roomId
+                );
+
+
                         session.setCurrentRound(nextRound);
-
-
+                        session.setCurrentDrawer(nextDrawer);
                         session.setPhase(GamePhase.CHOOSING);
                         session.setPhaseStartAt(time);
                         session.setPhaseEndAt(time.plusSeconds(15));
 
-                    }
+
+
+
+                return RoundResponse.from(nextRound);
+
         }
 
 

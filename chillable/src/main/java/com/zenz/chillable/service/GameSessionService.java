@@ -27,7 +27,7 @@ public class GameSessionService {
     private final RoundRepository roundRepository;
 
     @Transactional
-    public GameSessionResponse createSession(UUID roomId,UUID current_round_id,UUID sessionId){
+    public GameSessionResponse createSession(UUID roomId,UUID current_round_id){
 
         //finding the room
         Room room= roomRepository.findById(roomId)

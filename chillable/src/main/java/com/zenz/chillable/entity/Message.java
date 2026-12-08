@@ -31,7 +31,7 @@ public class Message {
     private Room room;
 
     @ManyToOne
-    @JoinColumn(name = "round_id", nullable = false)
+    @JoinColumn(name = "round_id")
     private Rounds rounds;
 
     private String content;

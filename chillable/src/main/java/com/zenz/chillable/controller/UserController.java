@@ -32,7 +32,7 @@ public class UserController {
 
     @GetMapping("/{id}")
 
-    public ResponseEntity<User> get(UUID id){
+    public ResponseEntity<User> get(@PathVariable UUID id){
         return ResponseEntity.status(HttpStatus.OK).body(userService.get(id));
     }
 

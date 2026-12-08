@@ -4,9 +4,11 @@ import com.zenz.chillable.dto.request.MessageRequest;
 import com.zenz.chillable.dto.response.MessageResponse;
 import com.zenz.chillable.entity.Message;
 import com.zenz.chillable.entity.Room;
+import com.zenz.chillable.entity.Rounds;
 import com.zenz.chillable.entity.User;
 import com.zenz.chillable.repository.MessageRepository;
 import com.zenz.chillable.repository.RoomRepository;
+import com.zenz.chillable.repository.RoundRepository;
 import com.zenz.chillable.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -25,11 +27,16 @@ public class MessageService {
     private final MessageRepository messageRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
+    private final RoundRepository roundRepository;
 
-    public MessageService(MessageRepository messageRepository, UserRepository userRepository, RoomRepository roomRepository) {
+    public MessageService(MessageRepository messageRepository,
+                          UserRepository userRepository
+                          ,RoomRepository roomRepository,
+                          RoundRepository roundRepository) {
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
+        this.roundRepository = roundRepository;
     }
 
     @Transactional
@@ -45,6 +52,9 @@ public class MessageService {
                         new RuntimeException("Room does not exists"));
 
         //check if the user exists in the same room
+        Rounds round=roundRepository.findById(null).
+                orElseThrow(()->
+                        new RuntimeException("No rounds found"));
 
         if(!user.getRooms().contains(room)){
             throw new RuntimeException("user is not in this room ");
@@ -54,6 +64,7 @@ public class MessageService {
         Message message=new Message();
         message.setRoom(room);
         message.setUser(user);
+        message.setRounds(null);
         message.setCreated_at(LocalDateTime.now());
         message.setContent(request.getContent());
         message.setMessage_type(request.getMessage_type());

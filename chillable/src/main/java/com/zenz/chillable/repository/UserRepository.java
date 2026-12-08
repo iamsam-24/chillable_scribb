@@ -23,7 +23,7 @@ public interface UserRepository extends JpaRepository<User, UUID> {
                 ORDER BY rm.joined_at ASC, u.id ASC
 """,nativeQuery = true
     )
-    List<User> findMembersByRoomIdInJoinOrder(@Param("room_id") UUID roomId);
+    List<User> findMembersByRoomIdInJoinOrder(@Param("roomId") UUID roomId);
 
 }
 //rm.roomid=:roomid psql to verify which memebership beelong to which user belongs to room

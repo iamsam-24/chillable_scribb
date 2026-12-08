@@ -19,7 +19,11 @@ public class MessageRequest {
 
     private UUID userId;
 
+
    private String content;
 
    private String message_type;
+
+
+
 }
