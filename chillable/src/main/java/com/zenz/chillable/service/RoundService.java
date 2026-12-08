@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -20,7 +21,7 @@ public class RoundService {
 
    private final RoundRepository roundRepository;
 //   private final UserRepository userRepository;
-//   private final RoomRepository roomRepository;
+   private final RoomRepository roomRepository;
    private final ChoiceRespository choiceRespository;
    private final MessageRepository messageRepository;
    private final GameSessionRepository gameSessionRepository;
@@ -170,6 +171,57 @@ public class RoundService {
             scoresRepository.save(scores);
             return RoundResponse.from(rounds);
 
+        }
+        ``
+                @Transactional
+                public RoundResponse rotateRound(UUID roomId,UUID roundId,UUID sessionId){
+
+                //verify room
+                    Room room = roomRepository.findById(roomId)
+                            .orElseThrow(()->
+                                    new RuntimeException("No room found"));
+
+                    //verify round
+                    Rounds round= roundRepository.findById(roundId)
+                            .orElseThrow(()->
+                                    new RuntimeException("No rounds found"));
+                    GameSession session=gameSessionRepository.findById(sessionId)
+                            .orElseThrow(()->
+                                    new RuntimeException("No session found"));
+
+                    //verify if round belong to the same room
+
+                    if(!round.getRoom().getId().equals(roomId)){
+                        throw new RuntimeException("This room does not belong to same round");
+
+
+                    }
+
+                    if (round.isRoundPlayed()){
+                        throw new RuntimeException("This round is already played");
+                    }
+                    round.setRoundPlayed(true);
+
+                    List<Rounds> unplayed=roundRepository.findUnplayedRoundsByRoomId(roomId);
+
+
+                    if(unplayed.isEmpty()){
+                        throw new RuntimeException("No more unplayable rounds found");
+                    }
+                    Rounds nextRound=unplayed.get(0);
+                    session.setCurrentRound(nextRound);
+
+                    LocalDateTime time =LocalDateTime.now();
+                    if(!time.isBefore(session.getPhaseEndAt()) && session.getPhase()==GamePhase.GUESSING){
+                        round.setRoundPlayed(true);
+                        session.setCurrentRound(nextRound);
+
+
+                        session.setPhase(GamePhase.CHOOSING);
+                        session.setPhaseStartAt(time);
+                        session.setPhaseEndAt(time.plusSeconds(15));
+
+                    }
         }
 
 

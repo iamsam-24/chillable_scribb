@@ -33,6 +33,11 @@ public class Rounds {
     @Column(name = "correct_guess_count")
     private int correctGuessCount = 0;
 
+
+
+    @Column(name = "round_played")
+    private boolean roundPlayed;
+
 }
 
 

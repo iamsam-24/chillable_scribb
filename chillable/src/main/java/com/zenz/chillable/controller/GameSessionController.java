@@ -24,8 +24,9 @@ public class GameSessionController {
     @PostMapping("/{roomId}/create/{current_round_id}/{current_drawer_id}")
 
     public ResponseEntity<GameSessionResponse> createSession(@PathVariable UUID roomId,
-                                                             @PathVariable  UUID current_round_id){
+                                                             @PathVariable  UUID current_round_id,
+                                                             @PathVariable UUID sessionId){
         return ResponseEntity.status(HttpStatus.OK).body(gameSessionService.createSession(roomId,
-                current_round_id));
+                current_round_id,sessionId));
     }
 }
